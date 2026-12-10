@@ -45,8 +45,13 @@ def latest_jax_main() -> str:
   url = "https://us-python.pkg.dev/ml-oss-artifacts-published/jax/simple/jax/"
   with urllib.request.urlopen(url, timeout=30) as r:
     txt = r.read().decode("utf-8", errors="ignore")
-  devs = sorted(set(re.findall(r'jax-([0-9]+\.[0-9]+\.[0-9]+\.dev[0-9]{8})', txt)))
-  return devs[-1] if devs else latest("jax")
+  devs = set(re.findall(r'jax-([0-9]+\.[0-9]+\.[0-9]+\.dev[0-9]{8})', txt))
+  if not devs:
+    return latest("jax")
+  def ver_key(v: str) -> tuple[int, ...]:
+    base, dev = v.split(".dev")
+    return tuple(int(x) for x in base.split(".")) + (int(dev),)
+  return max(devs, key=ver_key)
 
 print(
     latest("litert-lm"),

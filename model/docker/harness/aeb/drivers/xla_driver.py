@@ -176,15 +176,20 @@ def _build_tunix_model_config(
   selection (`bf16`/`fp32`), we zero out the TPU mesh axis names and bind the
   dimensions from the checkpoint's `config.json`.
   """
+  def _zero_sharding(val):
+    if val is None:
+      return None
+    if dataclasses.is_dataclass(val):
+      return type(val)(**{
+          f.name: _zero_sharding(getattr(val, f.name))
+          for f in dataclasses.fields(val)
+      })
+    if isinstance(val, tuple) or hasattr(val, "__iter__") and not isinstance(val, (str, bytes)):
+      return tuple(None for _ in val)
+    return None
+
   default_shd = gemma4_model.ShardingConfig.get_default_sharding()
-  shd_cfg = gemma4_model.ShardingConfig(**{
-      f.name: (
-          tuple(None for _ in getattr(default_shd, f.name))
-          if isinstance(getattr(default_shd, f.name), tuple)
-          else None
-      )
-      for f in dataclasses.fields(gemma4_model.ShardingConfig)
-  })
+  shd_cfg = _zero_sharding(default_shd)
   num_layers = int(tcfg.get("num_hidden_layers", 35))
   if num_layers == 60 and hasattr(gemma4_model.ModelConfig, "gemma4_31b"):
     base = gemma4_model.ModelConfig.gemma4_31b(sharding_config=shd_cfg)
@@ -263,6 +268,7 @@ def _patch_tunix_chunked_prefill(gemma4_model, jax, jnp) -> None:
       cache,
       attn_mask,
       kv_shared_cache=None,
+      **kwargs,
   ):
     is_chunked = (cache is not None and "chunked_prefill" in cache) or (
         kv_shared_cache is not None
@@ -271,7 +277,13 @@ def _patch_tunix_chunked_prefill(gemma4_model, jax, jnp) -> None:
     )
     if not is_chunked:
       return orig_attn_block(
-          self, x, segment_pos, cache, attn_mask, kv_shared_cache=kv_shared_cache
+          self,
+          x,
+          segment_pos,
+          cache,
+          attn_mask,
+          kv_shared_cache=kv_shared_cache,
+          **kwargs,
       )
     x = x.astype(self.config.dtype)
     seq_len = x.shape[1]

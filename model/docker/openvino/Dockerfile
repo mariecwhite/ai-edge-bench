@@ -10,8 +10,8 @@ COPY harness/ /opt/aeb/harness/
 RUN chmod -R 0755 /opt/aeb/bin
 
 ARG DEBIAN_FRONTEND=noninteractive
-ARG OPENVINO_VERSION=2026.4.1
-ARG OPENVINO_GENAI_VERSION=2026.4.1.0
+ARG OPENVINO_VERSION=2026.5.0
+ARG OPENVINO_GENAI_VERSION=2026.5.0.0
 
 RUN apt-get update \
  && apt-get install -y --no-install-recommends libgomp1 python3-pip \
@@ -19,7 +19,7 @@ RUN apt-get update \
 
 RUN python3 -m pip install --break-system-packages --no-cache-dir --only-binary=:all: \
       "openvino==${OPENVINO_VERSION}" \
-      "openvino-tokenizers==${OPENVINO_VERSION}" \
+      "openvino-tokenizers==${OPENVINO_GENAI_VERSION}" \
       "openvino-genai==${OPENVINO_GENAI_VERSION}" \
       "numpy==2.3.3"
 

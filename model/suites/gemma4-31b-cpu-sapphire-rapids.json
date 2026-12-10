@@ -1,6 +1,6 @@
 {
   "name": "gemma4-31b-cpu-sapphire-rapids",
-  "description": "Gemma 4 31B (dense 60-layer, 50 sliding-window + 10 global attention layers) on Intel(R) Xeon(R) Sapphire Rapids (AVX-512 + AMX) across CPU runtimes (LiteRT-LM XNNPACK & YNNPACK, llama.cpp, OpenVINO, XLA/PJRT CPU) grouped by precision track (INT4, INT8, BF16).",
+  "description": "Gemma 4 31B (dense 60-layer, 50 sliding-window + 10 global attention layers) on Intel(R) Xeon(R) Sapphire Rapids (AVX-512 + AMX) across CPU runtimes (LiteRT-LM XNNPACK & YNNPACK, llama.cpp, OpenVINO, XLA/PJRT CPU) grouped by precision track (INT4, INT8, BF16, FP32).",
   "model": "google/gemma-4-31B-it",
   "references": "references/gemma-4-31B-it.json",
   "reference_accuracy": "references/gemma-4-31B-it.json",
@@ -29,6 +29,7 @@
       "litert-lm/matched",
       "litert-lm/fastest",
       "litert-lm/ynnpack",
+      "litert-lm/ynnpack-fastest",
       "litert-lm/ynnpack-sdpa",
       "openvino/matched",
       "openvino/fastest"
@@ -50,6 +51,7 @@
       "litert-lm/matched",
       "litert-lm/fastest",
       "litert-lm/ynnpack",
+      "litert-lm/ynnpack-fastest",
       "litert-lm/ynnpack-sdpa",
       "openvino/matched",
       "openvino/fastest"
@@ -257,12 +259,20 @@
       "accuracy": {"mmlu_limit": 200}
     },
     {
+      "id": "xla/fp32-ynnpack",
+      "framework": "xla",
+      "dtype": "fp32",
+      "track": "reference",
+      "quant_note": "Official Google BF16 safetensors (google/gemma-4-31B-it) upcast to IEEE-754 FP32 weights, activations, and KV cache on XLA:CPU Next with YNNPACK fusion (AVX-512 FP32)",
+      "args": ["--model", "{hf_bf16}", "--threads", "{fastest.xla.threads}", "--ctx", "{ctx}", "--dtype", "fp32", "--cache-dir", "/results/.cache/xla-31b-fp32-ynnpack"],
+      "workload": {"warmup": 1, "repetitions": 2, "rounds": 2},
+      "accuracy": {"mmlu_limit": 200}
+    },
+    {
       "id": "xla/bf16-onednn",
       "framework": "xla",
       "dtype": "bf16",
       "track": "reference",
-      "disabled": true,
-      "disabled_reason": "XLA:CPU experimental oneDNN backend (--xla_cpu_use_onednn=true) segfaults (SIGSEGV, exit code -11) inside ThunkExecutor::Execute on 1,024-token batched 4D attention contractions on Intel AMX",
       "quant_note": "Official Google BF16 safetensors (google/gemma-4-31B-it) on XLA:CPU Next with oneDNN custom-call AMX BF16",
       "args": ["--model", "{hf_bf16}", "--threads", "{fastest.xla.threads}", "--ctx", "{ctx}", "--dtype", "bf16", "--onednn", "--cache-dir", "/results/.cache/xla-31b-bf16-onednn"],
       "workload": {"warmup": 1, "repetitions": 2, "rounds": 2},

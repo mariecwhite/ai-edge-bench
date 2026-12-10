@@ -2320,8 +2320,12 @@ def reproduction_section(suite: dict, machine: str, suite_filename: str, cfg_ids
   L.append("${COMPOSE} --profile tools build tools")
   L.append("${COMPOSE} --profile cpu build llama-cpp litert-lm-xnnpack")
   if "xla" in builds:
+    if flax_ver.startswith("flax@"):
+      flax_arg = f'--build-arg FLAX_GIT_REF="{flax_ver.split("@", 1)[1]}"'
+    else:
+      flax_arg = f'--build-arg FLAX_VERSION="{flax_ver}"'
     L.append(f"${{COMPOSE}} --profile x86-sota build \\\n"
-             f"  --build-arg JAX_VERSION=\"{jax_ver}\" --build-arg FLAX_VERSION=\"{flax_ver}\" \\\n"
+             f"  --build-arg JAX_VERSION=\"{jax_ver}\" {flax_arg} \\\n"
              f"  --build-arg QWIX_VERSION=\"{qwix_ver}\" --build-arg TUNIX_VERSION=\"{tunix_ver}\" xla")
   if "openvino" in builds:
     L.append(f"${{COMPOSE}} --profile x86-sota build \\\n"
