@@ -96,7 +96,7 @@ services:
         EXTRA_RUNTIME_PACKAGES: ${AEB_LLAMA_CPP_RUNTIME_PACKAGES:-}
         CMAKE_EXTRA_FLAGS: ${AEB_LLAMA_CPP_CMAKE_FLAGS:-}
         CMAKE_BUILD_JOBS: ${AEB_BUILD_JOBS:-0}
-        LLAMA_CPP_REF: ${AEB_LLAMA_CPP_REF:-b12469}
+        LLAMA_CPP_REF: ${AEB_LLAMA_CPP_REF:-b13089}
         AEB_VARIANT: ${AEB_LLAMA_CPP_VARIANT:-cpu}
     <<: *aeb-service
     environment:
@@ -127,7 +127,7 @@ services:
         BAZEL_CONFIG: ${AEB_LITERTLM_BAZEL_CONFIG:-linux_x86_64}
         BAZEL_EXTRA_FLAGS: ${AEB_LITERTLM_BAZEL_FLAGS:---define=litert_enable_ynnpack=true}
         BAZEL_JOBS: ${AEB_BUILD_JOBS:-0}
-        LITERT_LM_REF: ${AEB_LITERTLM_REF:-b5391c5ceec447c78bd8f1d78460a4b1239f442d}
+        LITERT_LM_REF: ${AEB_LITERTLM_REF:-25e5136d60261a31ac31e9308f16a7e4039ef163}
     <<: *aeb-service
     environment: &litert-lm-env
       <<: *aeb-workload
@@ -172,10 +172,11 @@ services:
       dockerfile: xla/Dockerfile
       args:
         AEB_BASE_IMAGE: ${AEB_BASE_IMAGE:-aeb/base:latest}
-        JAX_VERSION: ${AEB_JAX_VERSION:-0.12.1.dev20261116}
+        JAX_VERSION: ${AEB_JAX_VERSION:-0.12.2.dev20261208}
         FLAX_VERSION: ${AEB_FLAX_VERSION:-0.12.12}
+        FLAX_GIT_REF: ${AEB_FLAX_GIT_REF:-485e81854669c5464699cec8fb982a67977d5e75}
         QWIX_VERSION: ${AEB_QWIX_VERSION:-0.1.10}
-        TUNIX_VERSION: ${AEB_TUNIX_VERSION:-0.1.7}
+        TUNIX_VERSION: ${AEB_TUNIX_VERSION:-0.1.8}
         SAFETENSORS_VERSION: ${AEB_SAFETENSORS_VERSION:-0.8.0}
         JAXTYPING_VERSION: ${AEB_JAXTYPING_VERSION:-0.3.11}
         TOKENIZERS_VERSION: ${AEB_TOKENIZERS_VERSION:-0.23.3}
@@ -191,8 +192,8 @@ services:
       dockerfile: openvino/Dockerfile
       args:
         AEB_BASE_IMAGE: ${AEB_BASE_IMAGE:-aeb/base:latest}
-        OPENVINO_VERSION: ${AEB_OPENVINO_VERSION:-2026.4.1}
-        OPENVINO_GENAI_VERSION: ${AEB_OPENVINO_GENAI_VERSION:-2026.4.1.0}
+        OPENVINO_VERSION: ${AEB_OPENVINO_VERSION:-2026.5.0}
+        OPENVINO_GENAI_VERSION: ${AEB_OPENVINO_GENAI_VERSION:-2026.5.0.0}
     <<: *aeb-service
     environment: *aeb-workload
     command: ["python3", "-m", "aeb.perf", "--help"]
@@ -243,8 +244,8 @@ services:
       dockerfile: tools/Dockerfile
       args:
         AEB_BASE_IMAGE: ${AEB_BASE_IMAGE:-aeb/base:latest}
-        LLAMA_CPP_REF: ${AEB_LLAMA_CPP_REF:-b12469}
-        LITERT_LM_PYPI_VERSION: ${AEB_LITERTLM_PYPI_VERSION:-0.19.2}
+        LLAMA_CPP_REF: ${AEB_LLAMA_CPP_REF:-b13089}
+        LITERT_LM_PYPI_VERSION: ${AEB_LITERTLM_PYPI_VERSION:-0.20.1}
     init: true
     volumes:
       - ./models:/models

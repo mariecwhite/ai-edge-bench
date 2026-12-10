@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26 10:26:57 UTC",
+  "generated_at": "2026-12-10 22:51:09 UTC",
   "suites": [
     {
       "id": "gemma4-e2b-cpu-sapphire-rapids--sapphire-rapids",
@@ -3193,7 +3193,7 @@
       "suite": "gemma4-31b-cpu-sapphire-rapids",
       "machine": "sapphire-rapids",
       "machine_notes": "x86_64 server pinned to Socket 0 physical cores",
-      "description": "Gemma 4 31B (dense 60-layer, 50 sliding-window + 10 global attention layers) on Intel(R) Xeon(R) Sapphire Rapids (AVX-512 + AMX) across CPU runtimes (LiteRT-LM XNNPACK & YNNPACK, llama.cpp, OpenVINO, XLA/PJRT CPU) grouped by precision track (INT4, INT8, BF16).",
+      "description": "Gemma 4 31B (dense 60-layer, 50 sliding-window + 10 global attention layers) on Intel(R) Xeon(R) Sapphire Rapids (AVX-512 + AMX) across CPU runtimes (LiteRT-LM XNNPACK & YNNPACK, llama.cpp, OpenVINO, XLA/PJRT CPU) grouped by precision track (INT4, INT8, BF16, FP32).",
       "workload": {
         "prompt_tokens": 1024,
         "gen_tokens": 128,
@@ -3216,6 +3216,11 @@
           "report_id": "2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
           "date": "2026-11-23",
           "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+        },
+        {
+          "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+          "date": "2026-12-09",
+          "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
         }
       ],
       "configs": [
@@ -3231,15 +3236,15 @@
           "color": "#d9822b",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 83.73,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 8.47,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 27215.96,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 121.97,
+          "delta_prefill_tps": 38.24,
+          "delta_prefill_pct": 45.67,
+          "latest_decode_tps": 8.96,
+          "delta_decode_tps": 0.49,
+          "delta_decode_pct": 5.79,
+          "latest_e2e_ms": 22581.34,
+          "delta_ms": -4634.62,
+          "delta_pct": -17.03,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3348,6 +3353,42 @@
               "warm_ttft_ms": 2035.4,
               "warm_prefill_tps": 503.1,
               "ttft_speedup": 6.01
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 121.97,
+                "min": 115.51,
+                "max": 123.11,
+                "cv": 0.02633,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 8.96,
+                "min": 8.76,
+                "max": 9.03,
+                "cv": 0.00774,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 22581.34,
+                "min": 22434.51,
+                "max": 23188.98,
+                "cv": 0.01267,
+                "n": 15
+              },
+              "ttft_ms": 8395.7,
+              "itl_p99_ms": 114.7,
+              "rss_max_mb": 35460.0,
+              "mmlu": 0.855,
+              "gsm8k": 1.0,
+              "framework_ref": "b13089",
+              "framework_commit": "422534bd7ed6b7647f650e2673c8a3518178ce6d",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 1366.8,
+              "warm_prefill_tps": 749.2,
+              "ttft_speedup": 6.14
             }
           ]
         },
@@ -3363,15 +3404,15 @@
           "color": "#a85a10",
           "marker": "square",
           "linestyle": "dashed",
-          "latest_prefill_tps": 78.91,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 8.4,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 28097.45,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 123.11,
+          "delta_prefill_tps": 44.2,
+          "delta_prefill_pct": 56.01,
+          "latest_decode_tps": 8.89,
+          "delta_decode_tps": 0.49,
+          "delta_decode_pct": 5.83,
+          "latest_e2e_ms": 22665.77,
+          "delta_ms": -5431.68,
+          "delta_pct": -19.33,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3480,6 +3521,42 @@
               "warm_ttft_ms": 2004.2,
               "warm_prefill_tps": 510.9,
               "ttft_speedup": 6.47
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 123.11,
+                "min": 118.76,
+                "max": 124.58,
+                "cv": 0.01774,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 8.89,
+                "min": 8.85,
+                "max": 8.92,
+                "cv": 0.00233,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 22665.77,
+                "min": 22458.51,
+                "max": 22962.85,
+                "cv": 0.00687,
+                "n": 15
+              },
+              "ttft_ms": 8318.1,
+              "itl_p99_ms": 114.5,
+              "rss_max_mb": 36281.0,
+              "mmlu": 0.855,
+              "gsm8k": 1.0,
+              "framework_ref": "b13089",
+              "framework_commit": "422534bd7ed6b7647f650e2673c8a3518178ce6d",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 1370.0,
+              "warm_prefill_tps": 747.4,
+              "ttft_speedup": 6.07
             }
           ]
         },
@@ -3495,15 +3572,15 @@
           "color": "#0b2c66",
           "marker": "diamond",
           "linestyle": "solid",
-          "latest_prefill_tps": 93.58,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 7.29,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 28386.9,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 114.33,
+          "delta_prefill_tps": 20.75,
+          "delta_prefill_pct": 22.17,
+          "latest_decode_tps": 8.6,
+          "delta_decode_tps": 1.31,
+          "delta_decode_pct": 17.97,
+          "latest_e2e_ms": 23726.18,
+          "delta_ms": -4660.72,
+          "delta_pct": -16.42,
           "points": [
             {
               "report_id": "2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3540,6 +3617,42 @@
               "warm_ttft_ms": 1728.4,
               "warm_prefill_tps": 592.5,
               "ttft_speedup": 6.33
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 114.33,
+                "min": 111.99,
+                "max": 115.02,
+                "cv": 0.00782,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 8.6,
+                "min": 8.37,
+                "max": 8.67,
+                "cv": 0.01115,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 23726.18,
+                "min": 23579.72,
+                "max": 24237.95,
+                "cv": 0.00888,
+                "n": 15
+              },
+              "ttft_ms": 8956.5,
+              "itl_p99_ms": 139.3,
+              "rss_max_mb": 26855.0,
+              "mmlu": 0.835,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "25e5136d60261a31ac31e9308f16a7e4039ef163",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 1605.1,
+              "warm_prefill_tps": 638.0,
+              "ttft_speedup": 5.58
             }
           ]
         },
@@ -3555,15 +3668,15 @@
           "color": "#006978",
           "marker": "square",
           "linestyle": "dashed",
-          "latest_prefill_tps": 326.23,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 6.65,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 22298.86,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 361.89,
+          "delta_prefill_tps": 35.66,
+          "delta_prefill_pct": 10.93,
+          "latest_decode_tps": 7.7,
+          "delta_decode_tps": 1.05,
+          "delta_decode_pct": 15.79,
+          "latest_e2e_ms": 19295.33,
+          "delta_ms": -3003.53,
+          "delta_pct": -13.47,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3672,6 +3785,42 @@
               "warm_ttft_ms": 602.7,
               "warm_prefill_tps": 1698.9,
               "ttft_speedup": 5.21
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 361.89,
+                "min": 347.55,
+                "max": 374.13,
+                "cv": 0.02498,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 7.7,
+                "min": 7.43,
+                "max": 7.8,
+                "cv": 0.01296,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 19295.33,
+                "min": 19117.19,
+                "max": 20010.75,
+                "cv": 0.01332,
+                "n": 15
+              },
+              "ttft_ms": 2829.6,
+              "itl_p99_ms": 236.6,
+              "rss_max_mb": 35181.0,
+              "mmlu": 0.86,
+              "gsm8k": 1.0,
+              "framework_ref": "openvino-genai==2026.5.0.0",
+              "framework_commit": "openvino==2026.5.0",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 490.9,
+              "warm_prefill_tps": 2086.0,
+              "ttft_speedup": 5.76
             }
           ]
         },
@@ -3687,15 +3836,15 @@
           "color": "#0095a8",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 250.71,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 5.77,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 26334.09,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 291.05,
+          "delta_prefill_tps": 40.34,
+          "delta_prefill_pct": 16.09,
+          "latest_decode_tps": 7.21,
+          "delta_decode_tps": 1.44,
+          "delta_decode_pct": 24.96,
+          "latest_e2e_ms": 21217.09,
+          "delta_ms": -5117.0,
+          "delta_pct": -19.43,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3804,6 +3953,42 @@
               "warm_ttft_ms": 1161.4,
               "warm_prefill_tps": 881.7,
               "ttft_speedup": 3.52
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 291.05,
+                "min": 270.05,
+                "max": 292.7,
+                "cv": 0.02422,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 7.21,
+                "min": 7.05,
+                "max": 7.26,
+                "cv": 0.0116,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 21217.09,
+                "min": 21017.88,
+                "max": 21758.13,
+                "cv": 0.01226,
+                "n": 15
+              },
+              "ttft_ms": 3518.3,
+              "itl_p99_ms": 182.5,
+              "rss_max_mb": 35099.0,
+              "mmlu": 0.86,
+              "gsm8k": 1.0,
+              "framework_ref": "openvino-genai==2026.5.0.0",
+              "framework_commit": "openvino==2026.5.0",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 513.1,
+              "warm_prefill_tps": 1995.7,
+              "ttft_speedup": 6.86
             }
           ]
         },
@@ -3819,15 +4004,15 @@
           "color": "#2b6cd9",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 61.48,
-          "delta_prefill_tps": -63.69,
-          "delta_prefill_pct": -50.88,
-          "latest_decode_tps": 5.35,
-          "delta_decode_tps": -0.21,
-          "delta_decode_pct": -3.78,
-          "latest_e2e_ms": 40469.6,
-          "delta_ms": 9418.56,
-          "delta_pct": 30.33,
+          "latest_prefill_tps": 81.93,
+          "delta_prefill_tps": 20.45,
+          "delta_prefill_pct": 33.26,
+          "latest_decode_tps": 5.77,
+          "delta_decode_tps": 0.42,
+          "delta_decode_pct": 7.85,
+          "latest_e2e_ms": 34549.63,
+          "delta_ms": -5919.97,
+          "delta_pct": -14.63,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -3936,6 +4121,42 @@
               "warm_ttft_ms": 2690.3,
               "warm_prefill_tps": 380.6,
               "ttft_speedup": 6.19
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 81.93,
+                "min": 81.43,
+                "max": 82.68,
+                "cv": 0.00505,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 5.77,
+                "min": 5.68,
+                "max": 5.86,
+                "cv": 0.01038,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 34549.63,
+                "min": 34114.8,
+                "max": 34896.69,
+                "cv": 0.00742,
+                "n": 15
+              },
+              "ttft_ms": 12497.9,
+              "itl_p99_ms": 209.7,
+              "rss_max_mb": 27262.0,
+              "mmlu": 0.81,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "25e5136d60261a31ac31e9308f16a7e4039ef163",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 2059.9,
+              "warm_prefill_tps": 497.1,
+              "ttft_speedup": 6.07
             }
           ]
         },
@@ -3951,15 +4172,15 @@
           "color": "#13408f",
           "marker": "square",
           "linestyle": "dashed",
-          "latest_prefill_tps": 87.32,
-          "delta_prefill_tps": -69.67,
-          "delta_prefill_pct": -44.38,
-          "latest_decode_tps": 4.7,
-          "delta_decode_tps": -0.65,
-          "delta_decode_pct": -12.15,
-          "latest_e2e_ms": 38608.81,
-          "delta_ms": 8337.06,
-          "delta_pct": 27.54,
+          "latest_prefill_tps": 99.31,
+          "delta_prefill_tps": 11.99,
+          "delta_prefill_pct": 13.73,
+          "latest_decode_tps": 5.33,
+          "delta_decode_tps": 0.63,
+          "delta_decode_pct": 13.4,
+          "latest_e2e_ms": 34096.31,
+          "delta_ms": -4512.5,
+          "delta_pct": -11.69,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4068,6 +4289,42 @@
               "warm_ttft_ms": 2102.4,
               "warm_prefill_tps": 487.1,
               "ttft_speedup": 5.58
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 99.31,
+                "min": 98.32,
+                "max": 100.19,
+                "cv": 0.00538,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 5.33,
+                "min": 5.28,
+                "max": 5.37,
+                "cv": 0.00562,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 34096.31,
+                "min": 33894.39,
+                "max": 34348.65,
+                "cv": 0.00448,
+                "n": 15
+              },
+              "ttft_ms": 10310.7,
+              "itl_p99_ms": 219.6,
+              "rss_max_mb": 27262.0,
+              "mmlu": 0.81,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "25e5136d60261a31ac31e9308f16a7e4039ef163",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 1936.1,
+              "warm_prefill_tps": 528.9,
+              "ttft_speedup": 5.33
             }
           ]
         },
@@ -4083,15 +4340,15 @@
           "color": "#5c9aff",
           "marker": "triangle",
           "linestyle": "dashdot",
-          "latest_prefill_tps": 54.39,
-          "delta_prefill_tps": -22.55,
-          "delta_prefill_pct": -29.31,
-          "latest_decode_tps": 4.36,
-          "delta_decode_tps": 0.65,
-          "delta_decode_pct": 17.52,
-          "latest_e2e_ms": 47856.84,
-          "delta_ms": 391.15,
-          "delta_pct": 0.82,
+          "latest_prefill_tps": 73.38,
+          "delta_prefill_tps": 18.99,
+          "delta_prefill_pct": 34.91,
+          "latest_decode_tps": 4.46,
+          "delta_decode_tps": 0.1,
+          "delta_decode_pct": 2.29,
+          "latest_e2e_ms": 42441.1,
+          "delta_ms": -5415.74,
+          "delta_pct": -11.32,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4200,6 +4457,42 @@
               "warm_ttft_ms": 3028.9,
               "warm_prefill_tps": 338.1,
               "ttft_speedup": 6.22
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 73.38,
+                "min": 71.42,
+                "max": 74.43,
+                "cv": 0.014,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 4.46,
+                "min": 4.42,
+                "max": 4.52,
+                "cv": 0.006,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 42441.1,
+                "min": 41999.7,
+                "max": 43042.1,
+                "cv": 0.00716,
+                "n": 15
+              },
+              "ttft_ms": 13955.6,
+              "itl_p99_ms": 260.2,
+              "rss_max_mb": 27249.0,
+              "mmlu": 0.83,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "25e5136d60261a31ac31e9308f16a7e4039ef163",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 2620.6,
+              "warm_prefill_tps": 390.7,
+              "ttft_speedup": 5.33
             }
           ]
         },
@@ -4215,15 +4508,15 @@
           "color": "#3d7be0",
           "marker": "inverted_triangle",
           "linestyle": "dotted",
-          "latest_prefill_tps": 75.53,
-          "delta_prefill_tps": -30.62,
-          "delta_prefill_pct": -28.85,
-          "latest_decode_tps": 4.15,
-          "delta_decode_tps": 0.18,
-          "delta_decode_pct": 4.53,
-          "latest_e2e_ms": 44241.81,
-          "delta_ms": 2489.32,
-          "delta_pct": 5.96,
+          "latest_prefill_tps": 89.55,
+          "delta_prefill_tps": 14.02,
+          "delta_prefill_pct": 18.56,
+          "latest_decode_tps": 4.22,
+          "delta_decode_tps": 0.07,
+          "delta_decode_pct": 1.69,
+          "latest_e2e_ms": 41532.05,
+          "delta_ms": -2709.76,
+          "delta_pct": -6.12,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4329,129 +4622,42 @@
               "warm_ttft_ms": 2303.9,
               "warm_prefill_tps": 444.5,
               "ttft_speedup": 5.88
-            }
-          ]
-        },
-        {
-          "id": "llama.cpp/q8_0",
-          "framework": "llama.cpp",
-          "track": "reference",
-          "dtype": "int8",
-          "dtype_label": "INT8",
-          "checkpoint": "it (GGUF)",
-          "weights_acts_kv": "q8_0 / q8_0 / fp16",
-          "threads": "32",
-          "color": "#c46d1f",
-          "marker": "diamond",
-          "linestyle": "dashdot",
-          "latest_prefill_tps": 78.35,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 5.04,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 38237.81,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
-          "points": [
-            {
-              "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
-              "date": "2026-11-11",
-              "prefill_tps": {
-                "median": 108.31,
-                "min": 107.21,
-                "max": 109.23,
-                "cv": 0.00569,
-                "n": 15
-              },
-              "decode_tps": {
-                "median": 6.08,
-                "min": 6.04,
-                "max": 6.09,
-                "cv": 0.00289,
-                "n": 15
-              },
-              "e2e_ms": {
-                "median": 30394.27,
-                "min": 30225.4,
-                "max": 30520.41,
-                "cv": 0.00255,
-                "n": 15
-              },
-              "ttft_ms": 9454.4,
-              "itl_p99_ms": 167.4,
-              "rss_max_mb": 67690.0,
-              "mmlu": 0.855,
-              "gsm8k": null,
-              "framework_ref": "b12247",
-              "framework_commit": "c1a4febe9d107de438922f7c8ebb88108d235ea4",
-              "report_url": "../reports/2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
             },
             {
-              "report_id": "2026-11-18-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
-              "date": "2026-11-18",
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
               "prefill_tps": {
-                "median": 78.35,
-                "min": 75.25,
-                "max": 82.1,
-                "cv": 0.03998,
-                "n": 5
+                "median": 89.55,
+                "min": 88.36,
+                "max": 90.05,
+                "cv": 0.00523,
+                "n": 15
               },
               "decode_tps": {
-                "median": 5.04,
-                "min": 5.02,
-                "max": 5.05,
-                "cv": 0.00207,
-                "n": 5
+                "median": 4.22,
+                "min": 4.18,
+                "max": 4.28,
+                "cv": 0.00763,
+                "n": 15
               },
               "e2e_ms": {
-                "median": 38237.81,
-                "min": 37647.6,
-                "max": 38758.39,
-                "cv": 0.01366,
-                "n": 5
+                "median": 41532.05,
+                "min": 41035.83,
+                "max": 41796.18,
+                "cv": 0.00586,
+                "n": 15
               },
-              "ttft_ms": 13069.2,
-              "itl_p99_ms": 208.7,
-              "rss_max_mb": 52403.0,
-              "mmlu": 0.85,
-              "gsm8k": null,
-              "framework_ref": "b12469",
-              "framework_commit": "e0a9118fe9ed9229b715f4bd83fd9767963659c6",
-              "report_url": "../reports/2026-11-18-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
-            },
-            {
-              "report_id": "2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
-              "date": "2026-11-23",
-              "prefill_tps": {
-                "median": 78.35,
-                "min": 75.25,
-                "max": 82.1,
-                "cv": 0.03998,
-                "n": 5
-              },
-              "decode_tps": {
-                "median": 5.04,
-                "min": 5.02,
-                "max": 5.05,
-                "cv": 0.00207,
-                "n": 5
-              },
-              "e2e_ms": {
-                "median": 38237.81,
-                "min": 37647.6,
-                "max": 38758.39,
-                "cv": 0.01366,
-                "n": 5
-              },
-              "ttft_ms": 13069.2,
-              "itl_p99_ms": 208.7,
-              "rss_max_mb": 52403.0,
-              "mmlu": 0.85,
-              "gsm8k": null,
-              "framework_ref": "b12469",
-              "framework_commit": "e0a9118fe9ed9229b715f4bd83fd9767963659c6",
-              "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+              "ttft_ms": 11435.5,
+              "itl_p99_ms": 275.8,
+              "rss_max_mb": 27780.0,
+              "mmlu": 0.83,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "25e5136d60261a31ac31e9308f16a7e4039ef163",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html",
+              "warm_ttft_ms": 2184.0,
+              "warm_prefill_tps": 468.9,
+              "ttft_speedup": 5.24
             }
           ]
         },
@@ -4467,15 +4673,15 @@
           "color": "#006064",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 291.29,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 4.78,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 30258.86,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 344.54,
+          "delta_prefill_tps": 53.25,
+          "delta_prefill_pct": 18.28,
+          "latest_decode_tps": 5.29,
+          "delta_decode_tps": 0.51,
+          "delta_decode_pct": 10.67,
+          "latest_e2e_ms": 26986.91,
+          "delta_ms": -3271.95,
+          "delta_pct": -10.81,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4575,6 +4781,195 @@
               "framework_ref": "openvino-genai==2026.4.1.0",
               "framework_commit": "openvino==2026.4.1",
               "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 344.54,
+                "min": 329.95,
+                "max": 358.67,
+                "cv": 0.0269,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 5.29,
+                "min": 5.15,
+                "max": 5.37,
+                "cv": 0.01122,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 26986.91,
+                "min": 26551.2,
+                "max": 27673.59,
+                "cv": 0.01146,
+                "n": 15
+              },
+              "ttft_ms": 2972.1,
+              "itl_p99_ms": 407.0,
+              "rss_max_mb": 60426.0,
+              "mmlu": 0.86,
+              "gsm8k": null,
+              "framework_ref": "openvino-genai==2026.5.0.0",
+              "framework_commit": "openvino==2026.5.0",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            }
+          ]
+        },
+        {
+          "id": "llama.cpp/q8_0",
+          "framework": "llama.cpp",
+          "track": "reference",
+          "dtype": "int8",
+          "dtype_label": "INT8",
+          "checkpoint": "it (GGUF)",
+          "weights_acts_kv": "q8_0 / q8_0 / fp16",
+          "threads": "32",
+          "color": "#c46d1f",
+          "marker": "diamond",
+          "linestyle": "dashdot",
+          "latest_prefill_tps": 110.52,
+          "delta_prefill_tps": 32.17,
+          "delta_prefill_pct": 41.06,
+          "latest_decode_tps": 5.2,
+          "delta_decode_tps": 0.16,
+          "delta_decode_pct": 3.17,
+          "latest_e2e_ms": 33689.71,
+          "delta_ms": -4548.1,
+          "delta_pct": -11.89,
+          "points": [
+            {
+              "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-11-11",
+              "prefill_tps": {
+                "median": 108.31,
+                "min": 107.21,
+                "max": 109.23,
+                "cv": 0.00569,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 6.08,
+                "min": 6.04,
+                "max": 6.09,
+                "cv": 0.00289,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 30394.27,
+                "min": 30225.4,
+                "max": 30520.41,
+                "cv": 0.00255,
+                "n": 15
+              },
+              "ttft_ms": 9454.4,
+              "itl_p99_ms": 167.4,
+              "rss_max_mb": 67690.0,
+              "mmlu": 0.855,
+              "gsm8k": null,
+              "framework_ref": "b12247",
+              "framework_commit": "c1a4febe9d107de438922f7c8ebb88108d235ea4",
+              "report_url": "../reports/2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-11-18-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-11-18",
+              "prefill_tps": {
+                "median": 78.35,
+                "min": 75.25,
+                "max": 82.1,
+                "cv": 0.03998,
+                "n": 5
+              },
+              "decode_tps": {
+                "median": 5.04,
+                "min": 5.02,
+                "max": 5.05,
+                "cv": 0.00207,
+                "n": 5
+              },
+              "e2e_ms": {
+                "median": 38237.81,
+                "min": 37647.6,
+                "max": 38758.39,
+                "cv": 0.01366,
+                "n": 5
+              },
+              "ttft_ms": 13069.2,
+              "itl_p99_ms": 208.7,
+              "rss_max_mb": 52403.0,
+              "mmlu": 0.85,
+              "gsm8k": null,
+              "framework_ref": "b12469",
+              "framework_commit": "e0a9118fe9ed9229b715f4bd83fd9767963659c6",
+              "report_url": "../reports/2026-11-18-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-11-23",
+              "prefill_tps": {
+                "median": 78.35,
+                "min": 75.25,
+                "max": 82.1,
+                "cv": 0.03998,
+                "n": 5
+              },
+              "decode_tps": {
+                "median": 5.04,
+                "min": 5.02,
+                "max": 5.05,
+                "cv": 0.00207,
+                "n": 5
+              },
+              "e2e_ms": {
+                "median": 38237.81,
+                "min": 37647.6,
+                "max": 38758.39,
+                "cv": 0.01366,
+                "n": 5
+              },
+              "ttft_ms": 13069.2,
+              "itl_p99_ms": 208.7,
+              "rss_max_mb": 52403.0,
+              "mmlu": 0.85,
+              "gsm8k": null,
+              "framework_ref": "b12469",
+              "framework_commit": "e0a9118fe9ed9229b715f4bd83fd9767963659c6",
+              "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 110.52,
+                "min": 109.55,
+                "max": 111.23,
+                "cv": 0.00477,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 5.2,
+                "min": 5.16,
+                "max": 5.22,
+                "cv": 0.00342,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 33689.71,
+                "min": 33587.3,
+                "max": 33894.77,
+                "cv": 0.00266,
+                "n": 15
+              },
+              "ttft_ms": 9265.7,
+              "itl_p99_ms": 196.8,
+              "rss_max_mb": 67702.0,
+              "mmlu": 0.85,
+              "gsm8k": null,
+              "framework_ref": "b13089",
+              "framework_commit": "422534bd7ed6b7647f650e2673c8a3518178ce6d",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
             }
           ]
         },
@@ -4590,15 +4985,15 @@
           "color": "#8c4600",
           "marker": "inverted_triangle",
           "linestyle": "dotted",
-          "latest_prefill_tps": 42.18,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
-          "latest_decode_tps": 3.19,
-          "delta_decode_tps": 0.0,
-          "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 64646.98,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_prefill_tps": 43.43,
+          "delta_prefill_tps": 1.25,
+          "delta_prefill_pct": 2.96,
+          "latest_decode_tps": 3.26,
+          "delta_decode_tps": 0.07,
+          "delta_decode_pct": 2.19,
+          "latest_e2e_ms": 62502.34,
+          "delta_ms": -2144.64,
+          "delta_pct": -3.32,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4698,6 +5093,96 @@
               "framework_ref": "b12469",
               "framework_commit": "e0a9118fe9ed9229b715f4bd83fd9767963659c6",
               "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 43.43,
+                "min": 43.05,
+                "max": 43.71,
+                "cv": 0.00503,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 3.26,
+                "min": 3.18,
+                "max": 3.31,
+                "cv": 0.01307,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 62502.34,
+                "min": 61835.17,
+                "max": 63617.63,
+                "cv": 0.00908,
+                "n": 15
+              },
+              "ttft_ms": 23576.1,
+              "itl_p99_ms": 326.6,
+              "rss_max_mb": 60385.0,
+              "mmlu": 0.865,
+              "gsm8k": null,
+              "framework_ref": "b13089",
+              "framework_commit": "422534bd7ed6b7647f650e2673c8a3518178ce6d",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            }
+          ]
+        },
+        {
+          "id": "xla/bf16-onednn",
+          "framework": "xla",
+          "track": "reference",
+          "dtype": "bf16",
+          "dtype_label": "BF16",
+          "checkpoint": "it (HF)",
+          "weights_acts_kv": "bf16 / bf16 / bf16",
+          "threads": "56",
+          "color": "#2e7d32",
+          "marker": "inverted_triangle",
+          "linestyle": "dashed",
+          "latest_prefill_tps": 98.28,
+          "delta_prefill_tps": null,
+          "delta_prefill_pct": null,
+          "latest_decode_tps": 1.1,
+          "delta_decode_tps": null,
+          "delta_decode_pct": null,
+          "latest_e2e_ms": 125393.83,
+          "delta_ms": null,
+          "delta_pct": null,
+          "points": [
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 98.28,
+                "min": 97.27,
+                "max": 99.36,
+                "cv": 0.00892,
+                "n": 4
+              },
+              "decode_tps": {
+                "median": 1.1,
+                "min": 1.1,
+                "max": 1.11,
+                "cv": 0.00522,
+                "n": 4
+              },
+              "e2e_ms": {
+                "median": 125393.83,
+                "min": 124943.08,
+                "max": 126108.85,
+                "cv": 0.00423,
+                "n": 4
+              },
+              "ttft_ms": 10419.6,
+              "itl_p99_ms": 939.4,
+              "rss_max_mb": 77575.0,
+              "mmlu": 0.86,
+              "gsm8k": null,
+              "framework_ref": "jax==0.12.2.dev20261208",
+              "framework_commit": "jaxlib==0.12.2.dev20261208",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
             }
           ]
         },
@@ -4713,15 +5198,15 @@
           "color": "#43a047",
           "marker": "triangle",
           "linestyle": "solid",
-          "latest_prefill_tps": 118.31,
-          "delta_prefill_tps": 0.0,
-          "delta_prefill_pct": 0.0,
+          "latest_prefill_tps": 118.71,
+          "delta_prefill_tps": 0.4,
+          "delta_prefill_pct": 0.34,
           "latest_decode_tps": 0.29,
           "delta_decode_tps": 0.0,
           "delta_decode_pct": 0.0,
-          "latest_e2e_ms": 440026.8,
-          "delta_ms": 0.0,
-          "delta_pct": 0.0,
+          "latest_e2e_ms": 451967.07,
+          "delta_ms": 11940.27,
+          "delta_pct": 2.71,
           "points": [
             {
               "report_id": "2026-11-11-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
@@ -4821,6 +5306,96 @@
               "framework_ref": "jax==0.12.1.dev20261116",
               "framework_commit": "jaxlib==0.12.1.dev20261116",
               "report_url": "../reports/2026-11-23-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            },
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 118.71,
+                "min": 118.53,
+                "max": 119.03,
+                "cv": 0.00199,
+                "n": 4
+              },
+              "decode_tps": {
+                "median": 0.29,
+                "min": 0.29,
+                "max": 0.29,
+                "cv": 0.00101,
+                "n": 4
+              },
+              "e2e_ms": {
+                "median": 451967.07,
+                "min": 451401.68,
+                "max": 452371.02,
+                "cv": 0.00098,
+                "n": 4
+              },
+              "ttft_ms": 8626.3,
+              "itl_p99_ms": 3576.2,
+              "rss_max_mb": 179513.0,
+              "mmlu": 0.855,
+              "gsm8k": null,
+              "framework_ref": "jax==0.12.2.dev20261208",
+              "framework_commit": "jaxlib==0.12.2.dev20261208",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
+            }
+          ]
+        },
+        {
+          "id": "xla/fp32-ynnpack",
+          "framework": "xla",
+          "track": "reference",
+          "dtype": "fp32",
+          "dtype_label": "FP32",
+          "checkpoint": "it (HF)",
+          "weights_acts_kv": "fp32 / fp32 / fp32",
+          "threads": "56",
+          "color": "#81c784",
+          "marker": "cross",
+          "linestyle": "dotted",
+          "latest_prefill_tps": 52.79,
+          "delta_prefill_tps": null,
+          "delta_prefill_pct": null,
+          "latest_decode_tps": 0.42,
+          "delta_decode_tps": null,
+          "delta_decode_pct": null,
+          "latest_e2e_ms": 325466.45,
+          "delta_ms": null,
+          "delta_pct": null,
+          "points": [
+            {
+              "report_id": "2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids",
+              "date": "2026-12-09",
+              "prefill_tps": {
+                "median": 52.79,
+                "min": 52.6,
+                "max": 53.02,
+                "cv": 0.00371,
+                "n": 4
+              },
+              "decode_tps": {
+                "median": 0.42,
+                "min": 0.41,
+                "max": 0.42,
+                "cv": 0.00146,
+                "n": 4
+              },
+              "e2e_ms": {
+                "median": 325466.45,
+                "min": 325121.65,
+                "max": 326061.72,
+                "cv": 0.00126,
+                "n": 4
+              },
+              "ttft_ms": 19397.1,
+              "itl_p99_ms": 2437.7,
+              "rss_max_mb": 159578.0,
+              "mmlu": 0.86,
+              "gsm8k": null,
+              "framework_ref": "jax==0.12.2.dev20261208",
+              "framework_commit": "jaxlib==0.12.2.dev20261208",
+              "report_url": "../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/index.html"
             }
           ]
         }
