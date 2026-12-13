@@ -549,7 +549,7 @@
         </div>
       </div>
       <div class="header-meta">
-        <span class="meta-pill">Updated: 2026-12-10 22:51:09 UTC</span>
+        <span class="meta-pill">Updated: 2026-12-12 19:19:34 UTC</span>
         <span>Update command: <code>python3 scripts/update_dashboard.py</code></span>
       </div>
     </div>
@@ -560,7 +560,7 @@
       <div class="kpi-card">
         <div class="kpi-label">Benchmark Suites</div>
         <div class="kpi-value">6</div>
-        <div class="kpi-sub">Tracked across x86 AMX CPUs, ARM CPUs &amp; Metal GPUs (13 snapshots)</div>
+        <div class="kpi-sub">Tracked across x86 AMX CPUs, ARM CPUs &amp; Metal GPUs (14 snapshots)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Configurations Tracked</div>
@@ -604,7 +604,7 @@
 
   <script id="dashboard-data" type="application/json">
 {
-  "generated_at": "2026-12-10 22:51:09 UTC",
+  "generated_at": "2026-12-12 19:19:34 UTC",
   "suites": [
     {
       "id": "gemma4-e2b-cpu-sapphire-rapids--sapphire-rapids",
@@ -6024,6 +6024,11 @@
           "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
           "date": "2026-11-26",
           "report_url": "../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html"
+        },
+        {
+          "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+          "date": "2026-12-12",
+          "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html"
         }
       ],
       "configs": [
@@ -6039,15 +6044,15 @@
           "color": "#a85a10",
           "marker": "square",
           "linestyle": "dashed",
-          "latest_prefill_tps": 61.69,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 10.45,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 28789.54,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 61.7,
+          "delta_prefill_tps": 0.01,
+          "delta_prefill_pct": 0.02,
+          "latest_decode_tps": 10.56,
+          "delta_decode_tps": 0.11,
+          "delta_decode_pct": 1.05,
+          "latest_e2e_ms": 28640.12,
+          "delta_ms": -149.42,
+          "delta_pct": -0.52,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6084,6 +6089,42 @@
               "warm_ttft_ms": 2724.8,
               "warm_prefill_tps": 375.8,
               "ttft_speedup": 6.09
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 61.7,
+                "min": 61.21,
+                "max": 62.1,
+                "cv": 0.00422,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 10.56,
+                "min": 10.33,
+                "max": 10.6,
+                "cv": 0.00699,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 28640.12,
+                "min": 28498.66,
+                "max": 28839.11,
+                "cv": 0.00346,
+                "n": 15
+              },
+              "ttft_ms": 16596.9,
+              "itl_p99_ms": 128.5,
+              "rss_max_mb": 20485.0,
+              "mmlu": 0.855,
+              "gsm8k": 1.0,
+              "framework_ref": "b13190",
+              "framework_commit": "e43fe3ba5c48839c749b328a44ea35cd85ce93df",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 2726.8,
+              "warm_prefill_tps": 375.5,
+              "ttft_speedup": 6.09
             }
           ]
         },
@@ -6099,15 +6140,15 @@
           "color": "#d9822b",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 44.87,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 9.29,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 36508.78,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 44.96,
+          "delta_prefill_tps": 0.09,
+          "delta_prefill_pct": 0.2,
+          "latest_decode_tps": 9.33,
+          "delta_decode_tps": 0.04,
+          "delta_decode_pct": 0.43,
+          "latest_e2e_ms": 36383.21,
+          "delta_ms": -125.57,
+          "delta_pct": -0.34,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6144,6 +6185,42 @@
               "warm_ttft_ms": 3586.9,
               "warm_prefill_tps": 285.5,
               "ttft_speedup": 6.36
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 44.96,
+                "min": 44.32,
+                "max": 45.24,
+                "cv": 0.00783,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 9.33,
+                "min": 9.3,
+                "max": 9.36,
+                "cv": 0.00217,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 36383.21,
+                "min": 36240.65,
+                "max": 36753.64,
+                "cv": 0.00561,
+                "n": 15
+              },
+              "ttft_ms": 22777.7,
+              "itl_p99_ms": 110.2,
+              "rss_max_mb": 20778.0,
+              "mmlu": 0.855,
+              "gsm8k": 1.0,
+              "framework_ref": "b13190",
+              "framework_commit": "e43fe3ba5c48839c749b328a44ea35cd85ce93df",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 3571.0,
+              "warm_prefill_tps": 286.8,
+              "ttft_speedup": 6.38
             }
           ]
         },
@@ -6159,15 +6236,15 @@
           "color": "#0b2c66",
           "marker": "diamond",
           "linestyle": "solid",
-          "latest_prefill_tps": 60.49,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 7.6,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 33639.7,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 60.46,
+          "delta_prefill_tps": -0.03,
+          "delta_prefill_pct": -0.05,
+          "latest_decode_tps": 8.15,
+          "delta_decode_tps": 0.55,
+          "delta_decode_pct": 7.24,
+          "latest_e2e_ms": 32529.01,
+          "delta_ms": -1110.69,
+          "delta_pct": -3.3,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6204,6 +6281,42 @@
               "warm_ttft_ms": 2853.2,
               "warm_prefill_tps": 358.9,
               "ttft_speedup": 5.93
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 60.46,
+                "min": 60.3,
+                "max": 60.8,
+                "cv": 0.0023,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 8.15,
+                "min": 8.14,
+                "max": 8.16,
+                "cv": 0.00052,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 32529.01,
+                "min": 32422.96,
+                "max": 32572.31,
+                "cv": 0.00123,
+                "n": 15
+              },
+              "ttft_ms": 16936.0,
+              "itl_p99_ms": 126.1,
+              "rss_max_mb": 27113.0,
+              "mmlu": 0.85,
+              "gsm8k": 1.0,
+              "framework_ref": "main",
+              "framework_commit": "d2b38e3de0b4a05ed84f913ac6129066cf5d2082",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 2812.4,
+              "warm_prefill_tps": 364.1,
+              "ttft_speedup": 6.02
             }
           ]
         },
@@ -6219,15 +6332,15 @@
           "color": "#3d7be0",
           "marker": "inverted_triangle",
           "linestyle": "dotted",
-          "latest_prefill_tps": 48.05,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 5.28,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 45364.27,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 48.23,
+          "delta_prefill_tps": 0.18,
+          "delta_prefill_pct": 0.37,
+          "latest_decode_tps": 5.35,
+          "delta_decode_tps": 0.07,
+          "delta_decode_pct": 1.33,
+          "latest_e2e_ms": 44970.16,
+          "delta_ms": -394.11,
+          "delta_pct": -0.87,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6264,6 +6377,42 @@
               "warm_ttft_ms": 3503.0,
               "warm_prefill_tps": 292.3,
               "ttft_speedup": 6.08
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 48.23,
+                "min": 48.0,
+                "max": 48.49,
+                "cv": 0.00323,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 5.35,
+                "min": 5.32,
+                "max": 5.36,
+                "cv": 0.00179,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 44970.16,
+                "min": 44845.78,
+                "max": 45110.18,
+                "cv": 0.00172,
+                "n": 15
+              },
+              "ttft_ms": 21233.1,
+              "itl_p99_ms": 189.9,
+              "rss_max_mb": 27262.0,
+              "mmlu": null,
+              "gsm8k": null,
+              "framework_ref": "main",
+              "framework_commit": "d2b38e3de0b4a05ed84f913ac6129066cf5d2082",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 3496.5,
+              "warm_prefill_tps": 292.9,
+              "ttft_speedup": 6.07
             }
           ]
         },
@@ -6279,15 +6428,15 @@
           "color": "#2b6cd9",
           "marker": "circle",
           "linestyle": "solid",
-          "latest_prefill_tps": 39.22,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 4.72,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 53011.24,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 39.36,
+          "delta_prefill_tps": 0.14,
+          "delta_prefill_pct": 0.36,
+          "latest_decode_tps": 4.82,
+          "delta_decode_tps": 0.1,
+          "delta_decode_pct": 2.12,
+          "latest_e2e_ms": 52401.44,
+          "delta_ms": -609.8,
+          "delta_pct": -1.15,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6324,6 +6473,42 @@
               "warm_ttft_ms": 3847.6,
               "warm_prefill_tps": 266.1,
               "ttft_speedup": 6.79
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 39.36,
+                "min": 39.25,
+                "max": 39.44,
+                "cv": 0.00157,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 4.82,
+                "min": 4.8,
+                "max": 4.83,
+                "cv": 0.00215,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 52401.44,
+                "min": 52278.88,
+                "max": 52505.74,
+                "cv": 0.0012,
+                "n": 15
+              },
+              "ttft_ms": 26018.0,
+              "itl_p99_ms": 212.9,
+              "rss_max_mb": 28315.0,
+              "mmlu": null,
+              "gsm8k": null,
+              "framework_ref": "main",
+              "framework_commit": "d2b38e3de0b4a05ed84f913ac6129066cf5d2082",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 3826.3,
+              "warm_prefill_tps": 267.6,
+              "ttft_speedup": 6.8
             }
           ]
         },
@@ -6339,15 +6524,15 @@
           "color": "#13408f",
           "marker": "square",
           "linestyle": "dashed",
-          "latest_prefill_tps": 49.6,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 4.58,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 48316.3,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 49.75,
+          "delta_prefill_tps": 0.15,
+          "delta_prefill_pct": 0.3,
+          "latest_decode_tps": 4.68,
+          "delta_decode_tps": 0.1,
+          "delta_decode_pct": 2.18,
+          "latest_e2e_ms": 47710.79,
+          "delta_ms": -605.51,
+          "delta_pct": -1.25,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6384,6 +6569,42 @@
               "warm_ttft_ms": 3562.0,
               "warm_prefill_tps": 287.5,
               "ttft_speedup": 5.8
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 49.75,
+                "min": 49.45,
+                "max": 49.91,
+                "cv": 0.00217,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 4.68,
+                "min": 4.68,
+                "max": 4.69,
+                "cv": 0.00029,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 47710.79,
+                "min": 47625.42,
+                "max": 47825.68,
+                "cv": 0.00099,
+                "n": 15
+              },
+              "ttft_ms": 20581.1,
+              "itl_p99_ms": 219.1,
+              "rss_max_mb": 28323.0,
+              "mmlu": null,
+              "gsm8k": null,
+              "framework_ref": "main",
+              "framework_commit": "d2b38e3de0b4a05ed84f913ac6129066cf5d2082",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 3468.7,
+              "warm_prefill_tps": 295.2,
+              "ttft_speedup": 5.93
             }
           ]
         },
@@ -6399,15 +6620,15 @@
           "color": "#5c9aff",
           "marker": "triangle",
           "linestyle": "dashdot",
-          "latest_prefill_tps": 36.46,
-          "delta_prefill_tps": null,
-          "delta_prefill_pct": null,
-          "latest_decode_tps": 4.44,
-          "delta_decode_tps": null,
-          "delta_decode_pct": null,
-          "latest_e2e_ms": 56664.65,
-          "delta_ms": null,
-          "delta_pct": null,
+          "latest_prefill_tps": 36.69,
+          "delta_prefill_tps": 0.23,
+          "delta_prefill_pct": 0.63,
+          "latest_decode_tps": 4.49,
+          "delta_decode_tps": 0.05,
+          "delta_decode_pct": 1.13,
+          "latest_e2e_ms": 56157.84,
+          "delta_ms": -506.81,
+          "delta_pct": -0.89,
           "points": [
             {
               "report_id": "2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
@@ -6444,6 +6665,42 @@
               "warm_ttft_ms": 3997.9,
               "warm_prefill_tps": 256.1,
               "ttft_speedup": 7.03
+            },
+            {
+              "report_id": "2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max",
+              "date": "2026-12-12",
+              "prefill_tps": {
+                "median": 36.69,
+                "min": 36.56,
+                "max": 36.89,
+                "cv": 0.00273,
+                "n": 15
+              },
+              "decode_tps": {
+                "median": 4.49,
+                "min": 4.46,
+                "max": 4.52,
+                "cv": 0.00552,
+                "n": 15
+              },
+              "e2e_ms": {
+                "median": 56157.84,
+                "min": 55867.96,
+                "max": 56481.34,
+                "cv": 0.00373,
+                "n": 15
+              },
+              "ttft_ms": 27908.5,
+              "itl_p99_ms": 227.0,
+              "rss_max_mb": 27312.0,
+              "mmlu": null,
+              "gsm8k": null,
+              "framework_ref": "main",
+              "framework_commit": "d2b38e3de0b4a05ed84f913ac6129066cf5d2082",
+              "report_url": "../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/index.html",
+              "warm_ttft_ms": 4142.9,
+              "warm_prefill_tps": 247.2,
+              "ttft_speedup": 6.74
             }
           ]
         }

@@ -2,7 +2,7 @@
 
 - **Interactive HTML Dashboard**: [`model/dashboards/index.html`](index.html)
 - **Raw Time-Series JSON**: [`model/dashboards/data.json`](data.json)
-- **Last Updated**: `2026-12-10 22:51:09 UTC`
+- **Last Updated**: `2026-12-12 19:19:34 UTC`
 
 ## Tracked Model Benchmark Suites
 
@@ -10,7 +10,7 @@
 | :--- | :--- | :--- | ---: | ---: | :--- |
 | [`gemma4-e2b-cpu-sapphire-rapids`](#gemma4-e2b-cpu-sapphire-rapids-sapphire-rapids) | `sapphire-rapids` | `1024 -> 128` (`ctx=4096`) | 16 | 5 | [`2026-11-03`](../reports/2026-11-03-gemma4-e2b-cpu-sapphire-rapids-sapphire-rapids/README.md) |
 | [`gemma4-31b-cpu-sapphire-rapids`](#gemma4-31b-cpu-sapphire-rapids-sapphire-rapids) | `sapphire-rapids` | `1024 -> 128` (`ctx=4096`) | 15 | 4 | [`2026-12-09`](../reports/2026-12-09-gemma4-31b-cpu-sapphire-rapids-sapphire-rapids/README.md) |
-| [`gemma4-31b-cpu-apple-m5-max`](#gemma4-31b-cpu-apple-m5-max-apple-m5-max) | `apple-m5-max` | `1024 -> 128` (`ctx=4096`) | 7 | 1 | [`2026-11-26`](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) |
+| [`gemma4-31b-cpu-apple-m5-max`](#gemma4-31b-cpu-apple-m5-max-apple-m5-max) | `apple-m5-max` | `1024 -> 128` (`ctx=4096`) | 7 | 2 | [`2026-12-12`](../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) |
 | [`gemma4-26b-a4b-gpu`](#gemma4-26b-a4b-gpu-apple-m5-max) | `apple-m5-max` | `1024 -> 256` (`ctx=4096`) | 4 | 1 | [`2026-10-22`](../reports/2026-10-22-gemma4-26b-a4b-gpu-apple-m5-max/README.md) |
 | [`gemma4-e2b-cpu-arm-runtimes`](#gemma4-e2b-cpu-arm-runtimes-apple-m5-max) | `apple-m5-max` | `1024 -> 256` (`ctx=4096`) | 3 | 1 | [`2026-10-02`](../reports/2026-10-02-gemma4-e2b-cpu-arm-runtimes-apple-m5-max/README.md) |
 | [`gemma4-e2b-cpu`](#gemma4-e2b-cpu-apple-m5-max) | `apple-m5-max` | `1024 -> 256` (`ctx=4096`) | 5 | 1 | [`2026-10-01`](../reports/2026-10-01-gemma4-e2b-cpu-apple-m5-max/README.md) |
@@ -152,18 +152,46 @@ Gemma 4 31B (dense 60-layer, 50 sliding-window + 10 global attention layers) on 
 
 - **Hardware / OS**: `Apple M5 Max (18-core CPU: 6 Super + 12 Performance, 36 GB unified memory), native macOS ARM64 CPU (no container)`
 - **Headline Workload**: `1024` prompt -> `128` decode tokens (`ctx=4096`)
-- **Reports**: [`2026-11-26`](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md)
+- **Reports**: [`2026-11-26`](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md), [`2026-12-12`](../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md)
 
-| Framework / Config | Track | Checkpoint | Weights / Acts / KV | Threads | Prefill [2026-11-26](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Decode [2026-11-26](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Latest TTFT (ms) ↓ | Warm TTFT (ms) ↓ | Latest E2E (ms) ↓ | Peak RSS (MB) ↓ | MMLU / GSM8K ↑ |
-| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **INT4 / Mixed Track** | | | | | | | | | | | |
-| 🏆 **`llama.cpp/fastest`** | `fastest` | `it (GGUF)` | `q4_0 / q8_0 / fp16` | 18 | 61.7 | 10.45 | 16,598 | 2,725 (6.09×) | 28,790 | 20,936 | 85.50% / 100.00% |
-| `llama.cpp/matched` | `matched` | `qat-q4_0` | `q4_0 / q8_0 / fp16` | 12 | 44.9 | 9.29 | 22,821 | 3,587 (6.36×) | 36,509 | 20,673 | 85.50% / 100.00% |
-| `litert-lm/ynnpack-sdpa` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 60.5 | 7.60 | 16,929 | 2,853 (5.93×) | 33,640 | 27,087 | 85.00% / 100.00% |
-| `litert-lm/ynnpack-fastest` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 48.0 | 5.28 | 21,310 | 3,503 (6.08×) | 45,364 | 27,236 | — / — |
-| `litert-lm/matched` | `matched` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 12 | 39.2 | 4.72 | 26,110 | 3,848 (6.79×) | 53,011 | 28,362 | — / — |
-| `litert-lm/fastest` | `fastest` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 49.6 | 4.58 | 20,645 | 3,562 (5.80×) | 48,316 | 28,362 | — / — |
-| `litert-lm/ynnpack` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 12 | 36.5 | 4.44 | 28,087 | 3,998 (7.03×) | 56,665 | 27,292 | — / — |
+```mermaid
+%%{init: {"xyChart": {"width": 1050, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#a85a10, #0b2c66, #13408f, #3d7be0, #d9822b, #2b6cd9"}}}}%%
+xychart-beta
+    title "gemma4-31b-cpu-apple-m5-max Prefill Throughput Over Time (tok/s, Higher is Better)"
+    x-axis ["2026-11-26", "2026-12-12"]
+    y-axis "Prefill (tok/s)" 0 --> 71
+    line "llama.cpp/fastest" [61.7, 61.7]
+    line "litert-lm/ynnpack-sdpa" [60.5, 60.5]
+    line "litert-lm/fastest" [49.6, 49.8]
+    line "litert-lm/ynnpack-fastest" [48.0, 48.2]
+    line "llama.cpp/matched" [44.9, 45.0]
+    line "litert-lm/matched" [39.2, 39.4]
+```
+
+```mermaid
+%%{init: {"xyChart": {"width": 1050, "height": 380}, "themeVariables": {"xyChart": {"plotColorPalette": "#a85a10, #d9822b, #0b2c66, #3d7be0, #2b6cd9, #13408f"}}}}%%
+xychart-beta
+    title "gemma4-31b-cpu-apple-m5-max Decode Throughput Over Time (tok/s, Higher is Better)"
+    x-axis ["2026-11-26", "2026-12-12"]
+    y-axis "Decode (tok/s)" 0 --> 13
+    line "llama.cpp/fastest" [10.45, 10.56]
+    line "llama.cpp/matched" [9.29, 9.33]
+    line "litert-lm/ynnpack-sdpa" [7.6, 8.15]
+    line "litert-lm/ynnpack-fastest" [5.28, 5.35]
+    line "litert-lm/matched" [4.72, 4.82]
+    line "litert-lm/fastest" [4.58, 4.68]
+```
+
+| Framework / Config | Track | Checkpoint | Weights / Acts / KV | Threads | Prefill [2026-11-26](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Prefill [2026-12-12](../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Δ Prefill | Decode [2026-11-26](../reports/2026-11-26-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Decode [2026-12-12](../reports/2026-12-12-gemma4-31b-cpu-apple-m5-max-apple-m5-max/README.md) (tok/s) ↑ | Δ Decode | Latest TTFT (ms) ↓ | Warm TTFT (ms) ↓ | Latest E2E (ms) ↓ | Peak RSS (MB) ↓ | MMLU / GSM8K ↑ |
+| :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **INT4 / Mixed Track** | | | | | | | | | | | | | | | |
+| 🏆 **`llama.cpp/fastest`** | `fastest` | `it (GGUF)` | `q4_0 / q8_0 / fp16` | 18 | 61.7 | 61.7 | +0.0 (+0.0%) | 10.45 | 10.56 | +0.11 (+1.1%) | 16,597 | 2,727 (6.09×) | 28,640 | 20,485 | 85.50% / 100.00% |
+| `llama.cpp/matched` | `matched` | `qat-q4_0` | `q4_0 / q8_0 / fp16` | 12 | 44.9 | 45.0 | +0.1 (+0.2%) | 9.29 | 9.33 | +0.04 (+0.4%) | 22,778 | 3,571 (6.38×) | 36,383 | 20,778 | 85.50% / 100.00% |
+| `litert-lm/ynnpack-sdpa` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 60.5 | 60.5 | -0.0 (-0.1%) | 7.60 | 8.15 | +0.55 (+7.2%) | 16,936 | 2,812 (6.02×) | 32,529 | 27,113 | 85.00% / 100.00% |
+| `litert-lm/ynnpack-fastest` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 48.0 | 48.2 | +0.2 (+0.4%) | 5.28 | 5.35 | +0.07 (+1.3%) | 21,233 | 3,496 (6.07×) | 44,970 | 27,262 | — / — |
+| `litert-lm/matched` | `matched` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 12 | 39.2 | 39.4 | +0.1 (+0.4%) | 4.72 | 4.82 | +0.10 (+2.1%) | 26,018 | 3,826 (6.80×) | 52,401 | 28,315 | — / — |
+| `litert-lm/fastest` | `fastest` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 18 | 49.6 | 49.8 | +0.1 (+0.3%) | 4.58 | 4.68 | +0.10 (+2.2%) | 20,581 | 3,469 (5.93×) | 47,711 | 28,323 | — / — |
+| `litert-lm/ynnpack` | `reference` | `qat-q4_0` | `int4_int8 / fp32 / fp32` | 12 | 36.5 | 36.7 | +0.2 (+0.6%) | 4.44 | 4.49 | +0.05 (+1.1%) | 27,908 | 4,143 (6.74×) | 56,158 | 27,312 | — / — |
 
 ---
 
