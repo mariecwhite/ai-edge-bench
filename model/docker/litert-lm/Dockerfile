@@ -43,7 +43,7 @@ RUN curl -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain "${RUST_VER
 ENV PATH="/root/.cargo/bin:${PATH}"
 
 ARG LITERT_LM_REPO=https://github.com/google-ai-edge/LiteRT-LM
-ARG LITERT_LM_REF=25e5136d60261a31ac31e9308f16a7e4039ef163
+ARG LITERT_LM_REF=d2b38e3de0b4a05ed84f913ac6129066cf5d2082
 
 WORKDIR /src
 RUN git init -q . \

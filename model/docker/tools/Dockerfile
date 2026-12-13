@@ -19,7 +19,7 @@ RUN apt-get update \
 
 # gguf-py is pinned to the same llama.cpp ref as the benchmark image so the
 # writer emits exactly the tensor types and metadata that build understands.
-ARG LLAMA_CPP_REF=b13089
+ARG LLAMA_CPP_REF=b13190
 ARG LITERT_LM_PYPI_VERSION=0.20.1
 RUN python3 -m venv /opt/aeb/venv \
  && /opt/aeb/venv/bin/pip install --no-cache-dir \
